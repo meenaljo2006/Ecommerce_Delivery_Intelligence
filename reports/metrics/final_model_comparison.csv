@@ -1,0 +1,3 @@
+Version,ROC AUC,Average Precision,AP Lift
+Version 1,0.6998,0.1936,2.131
+Version 2,0.7151,0.2076,2.274
