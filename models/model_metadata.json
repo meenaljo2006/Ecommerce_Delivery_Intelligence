@@ -1,0 +1,45 @@
+{
+    "model_name": "Logistic Regression",
+    "features": [
+        "item_count",
+        "unique_products",
+        "seller_count",
+        "total_order_value",
+        "total_freight_cost",
+        "avg_product_weight",
+        "avg_product_length",
+        "avg_product_height",
+        "avg_product_width",
+        "order_hour",
+        "order_day_of_week",
+        "order_month",
+        "is_weekend",
+        "estimated_delivery_days",
+        "approval_duration_hours",
+        "customer_state",
+        "product_category"
+    ],
+    "numerical_features": [
+        "item_count",
+        "unique_products",
+        "seller_count",
+        "total_order_value",
+        "total_freight_cost",
+        "avg_product_weight",
+        "avg_product_length",
+        "avg_product_height",
+        "avg_product_width",
+        "order_hour",
+        "order_day_of_week",
+        "order_month",
+        "is_weekend",
+        "estimated_delivery_days",
+        "approval_duration_hours"
+    ],
+    "categorical_features": [
+        "customer_state",
+        "product_category"
+    ],
+    "threshold": 0.08,
+    "prediction_point": "Order approval"
+}
