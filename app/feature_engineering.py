@@ -8,7 +8,53 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 RAW = BASE_DIR / "data/raw"
 
 # LOAD REFERENCE DATA
-def load_reference_data():
+def load_reference_data(use_deployment=True):
+
+    deployment = BASE_DIR / "data/deployment"
+
+    if use_deployment and deployment.exists():
+
+        required = [
+            "products.csv",
+            "sellers.csv",
+            "geo_lookup.csv",
+            "seller_history.csv",
+            "customer_states.csv"
+        ]
+
+        if all(
+            (deployment / name).exists()
+            for name in required
+        ):
+
+            customer_states = pd.read_csv(
+                deployment / "customer_states.csv"
+            ).groupby(
+                "zip_code"
+            )["state"].agg(list).to_dict()
+
+            return {
+                "products": pd.read_csv(
+                    deployment / "products.csv"
+                ).set_index("product_id"),
+
+                "sellers": pd.read_csv(
+                    deployment / "sellers.csv"
+                ).set_index("seller_id"),
+
+                "geo": pd.read_csv(
+                    deployment / "geo_lookup.csv"
+                ).set_index("geolocation_zip_code_prefix"),
+
+                "seller_history": pd.read_csv(
+                    deployment / "seller_history.csv",
+                    parse_dates=[
+                        "order_delivered_customer_date"
+                    ]
+                ),
+
+                "customer_states": customer_states
+            }
 
     products = pd.read_csv(
         RAW / "olist_products_dataset.csv"
