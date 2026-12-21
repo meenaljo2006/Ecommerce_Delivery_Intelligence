@@ -93,7 +93,7 @@ This project demonstrates the delivery intelligence workflow using historical da
 | Git and GitHub | Version control and project documentation |
 
 ## Project Workflow
-![E-Commerce Delivery Intelligence Workflow](reports/figures/project_workflow.png)
+![E-Commerce Delivery Intelligence Workflow](reports/figures/workflow.png)
 
 ## 4. Dataset
 
@@ -841,7 +841,7 @@ They do not mean that the model predicts delivery delays with 100% accuracy.
 
 ## 16. Application Architecture
 
-![Delivery Risk Intelligence Architecture](reports/figures/application_architecture.png)
+![Delivery Risk Intelligence Architecture](reports/figures/Architecture.png)
 
 The deployed application uses compact reference tables derived from the original Olist dataset.
 
@@ -1019,6 +1019,9 @@ The application is intended for educational exploration and experimental risk as
 - Support multiple products and sellers in new-order predictions.
 - Develop automated model monitoring and retraining workflows.
 
-## Dataset and License
+## #Dataset and License
+This project uses the Brazilian E-Commerce Public Dataset by Olist, licensed under CC BY-NC-SA 4.0.
 
-This project uses the Brazilian E-Commerce Public Dataset by Olist, licensed under CC BY-NC-SA 4.0. For more information, see [DATA_LICENSE.md](DATA_LICENSE.md). Project source code is available under the [MIT License](LICENSE).
+For more information, see [DATA_LICENSE.md](DATA_LICENSE.md).
+
+Project source code is available under the [MIT License](LICENSE).
