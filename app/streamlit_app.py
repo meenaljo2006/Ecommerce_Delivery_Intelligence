@@ -119,6 +119,24 @@ with navigation:
             label_visibility="collapsed"
         )
 
+        
+        st.markdown("**Analytics Report**")
+
+        report_path = (
+            Path(__file__).resolve().parents[1]
+            / "dashboard"
+            / "delivery_intelligence.pdf"
+        )
+
+        if report_path.exists():
+            st.download_button(
+                label="Download Power BI Report",
+                data=report_path.read_bytes(),
+                file_name="delivery_intelligence.pdf",
+                mime="application/pdf",
+                use_container_width=True
+            )
+
     with st.container(border=True):
 
         st.markdown("### Model Information")
